@@ -1,14 +1,12 @@
 # ollama HF Second Source Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Add Hugging Face Hub discovery to the ollama backend as a second remote source alongside its ollama.com scrape, with per-source query/success reporting that flows to `check --json` and the human footer.
 
 **Architecture:** `Backend.remoteCandidates` changes to return `RemoteDiscovery` (`{ candidates, sources }`) so source-level failures and per-source queries are data, not throws. The shared HF hit→ModelInfo mapping is extracted to `src/hf/model-info.ts` parameterized by pull-name shape (`owner/repo` for llama-server, `hf.co/owner/repo` for ollama). Per-backend query defaults move out of `cli.ts` into the backends (ollama: scrape `'mlx'` / HF `''`; llama-server: `''`). check.ts turns failed sources into `scrape-failed` gaps + warnings while surviving sources' rows still render.
 
 **Tech Stack:** TypeScript (ESM, `.js` import suffixes), vitest 2, native `fetch`, `Promise.allSettled`. No new dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-08-07-ollama-hf-second-source-design.md` — read it first.
+**Spec:** `docs/design/2026-08-07-ollama-hf-second-source-design.md` — read it first.
 
 ## Global Constraints
 

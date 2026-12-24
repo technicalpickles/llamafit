@@ -165,11 +165,11 @@ be handed straight to an agent along with the bundle.
 
 ## Design
 
-- [`docs/superpowers/specs/2026-08-04-ollama-scope-cli-design.md`](docs/superpowers/specs/2026-08-04-ollama-scope-cli-design.md)
+- [`docs/design/2026-08-04-ollama-scope-cli-design.md`](docs/design/2026-08-04-ollama-scope-cli-design.md)
   — the original memory estimation model, verdict thresholds, and the
   reasoning behind them, grounded in real measurements rather than
   spec-sheet math.
-- [`docs/superpowers/specs/2026-08-05-llamafit-generalization-design.md`](docs/superpowers/specs/2026-08-05-llamafit-generalization-design.md)
+- [`docs/design/2026-08-05-llamafit-generalization-design.md`](docs/design/2026-08-05-llamafit-generalization-design.md)
   — the backend/probe/estimator interfaces, the data layer, and the
   gap-to-bundle-to-prompt flow described above.
 

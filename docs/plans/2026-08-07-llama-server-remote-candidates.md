@@ -1,14 +1,12 @@
 # llama-server remoteCandidates() Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Give the llama-server backend a `remoteCandidates()` backed by the Hugging Face Hub API — one request, trust signals + a qualification rubric instead of an allowlist, headroom-derived size cap, per-candidate quant lists.
 
 **Architecture:** A shared HF discovery client (`src/hf/discovery.ts`) builds one `GET /api/models` request with six `expand[]`s and maps hits to candidates. The llama-server adapter maps candidates to `ModelInfo`; `check.ts` derives a parameter cap from baseline headroom (inverting the footprint formula), passes it through a new `RemoteCandidateOptions` arg, and emits a `remoteGuidance` rubric alongside per-row signals.
 
 **Tech Stack:** TypeScript (ESM, `.js` import suffixes), vitest, native `fetch`. No new dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-08-07-llama-server-remote-candidates-design.md` — read it first; its "API facts verified live" section is ground truth for the HF API.
+**Spec:** `docs/design/2026-08-07-llama-server-remote-candidates-design.md` — read it first; its "API facts verified live" section is ground truth for the HF API.
 
 ## Global Constraints
 
@@ -122,7 +120,7 @@ Expected: FAIL — cannot find module `../src/hf/discovery.js`.
  * the ollama backend is a tracked fast-follow (as a second source alongside
  * its ollama.com scrape). Query shapes here were live-verified — see the
  * "API facts verified live" section of
- * docs/superpowers/specs/2026-08-07-llama-server-remote-candidates-design.md. */
+ * docs/design/2026-08-07-llama-server-remote-candidates-design.md. */
 
 export const HF_BASE_URL = 'https://huggingface.co';
 
@@ -1083,4 +1081,4 @@ git add -A && git diff --cached --quiet || git commit -m "test: refresh HF fixtu
 task 4212cb92 done
 ```
 
-Merge/push per the repo pattern (merge to main locally, push right away — see `superpowers:finishing-a-development-branch`).
+Merge/push per the repo pattern (merge to main locally, push right away — see `git:pull-request`).

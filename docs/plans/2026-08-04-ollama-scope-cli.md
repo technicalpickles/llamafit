@@ -1,7 +1,5 @@
 # ollama-scope CLI Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Build the `ollama-scope` CLI (TypeScript/Node) that helps decide which Ollama models are right-sized for this machine, via a static `check` command (metadata + live memory analysis, no side effects) and a live `bench <model>` command (real pull/load/generate/measure).
 
 **Architecture:** Small focused modules — an Ollama HTTP API client, a macOS system-memory reader, a pure memory-estimation model, an `ollama.com/search` scraper, and two command orchestrators (`check`, `bench`) wired up by a `commander`-based CLI entrypoint. Every module that talks to the network, a subprocess, or the local Ollama server is a thin, isolated adapter so the parsing/estimation logic underneath is unit-testable without mocking anything exotic.
@@ -16,7 +14,7 @@
 - `OVERHEAD_MULTIPLIER = 1.25` (calibrated from this session's real measurements — see spec).
 - `MACOS_BASELINE_RESERVE_GB = 8`, a hardcoded constant, not a CLI flag, per spec.
 - Verdict thresholds: `comfortable` ≤ 70% of headroom, `tight` 70–95%, `will-thrash` > 95%.
-- Spec lives at `docs/superpowers/specs/2026-08-04-ollama-scope-cli-design.md` — consult it for the "why" behind any of the above.
+- Spec lives at `docs/design/2026-08-04-ollama-scope-cli-design.md` — consult it for the "why" behind any of the above.
 - All test fixtures under `test/fixtures/` are **real captured data** from this session's manual API/system exploration (not fabricated) — see each task for provenance.
 
 ---
@@ -1894,7 +1892,7 @@ node dist/cli.js bench gemma3:12b
 
 ## Design
 
-See [`docs/superpowers/specs/2026-08-04-ollama-scope-cli-design.md`](docs/superpowers/specs/2026-08-04-ollama-scope-cli-design.md)
+See [`docs/design/2026-08-04-ollama-scope-cli-design.md`](docs/design/2026-08-04-ollama-scope-cli-design.md)
 for the memory estimation model, verdict thresholds, and the reasoning
 behind them (grounded in real measurements, not just spec-sheet math).
 

@@ -3,7 +3,7 @@
 Add Hugging Face Hub discovery to the ollama backend as a second remote
 source alongside its ollama.com scrape (taskwarrior `26f8c33e`), the
 tracked fast-follow from
-`docs/superpowers/specs/2026-08-07-llama-server-remote-candidates-design.md`.
+`docs/design/2026-08-07-llama-server-remote-candidates-design.md`.
 `src/hf/discovery.ts` was built backend-agnostic for exactly this; only
 the pull-name mapping is per-backend.
 

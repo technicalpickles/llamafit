@@ -1,14 +1,12 @@
 # llamafit Generalization Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Carve ollama-scope into llamafit: three adapter interfaces (Backend, SystemProbe, Estimator), a data layer for quants/calibration/thresholds, a gap→diagnostics-bundle→agent-prompt failure flow, and the rename + npm publish prep.
 
 **Architecture:** In-tree adapters behind TypeScript interfaces; existing macOS+Ollama code becomes the reference implementation of each interface with behavior unchanged (guarded by an output snapshot test written first). Cheaply-varying values move to `data/*.json`. Every "can't handle this" callsite records a typed Gap; the CLI turns gaps into a diagnostics bundle plus two exits (paste-to-agent prompt, pre-filled GitHub issue URL).
 
 **Tech Stack:** TypeScript (ESM, `.js` import suffixes), Node >= 20, vitest, commander, cheerio. No new runtime dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-08-05-llamafit-generalization-design.md` — read it before starting any task.
+**Spec:** `docs/design/2026-08-05-llamafit-generalization-design.md` — read it before starting any task.
 
 ## Global Constraints
 
