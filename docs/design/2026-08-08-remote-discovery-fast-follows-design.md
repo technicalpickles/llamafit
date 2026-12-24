@@ -1,7 +1,7 @@
 # remote discovery fast-follows — design
 
 Four small fast-follows from
-`docs/superpowers/specs/2026-08-07-ollama-hf-second-source-design.md`
+`docs/design/2026-08-07-ollama-hf-second-source-design.md`
 (taskwarrior `353`-`356`), bundled into one plan since each is a
 disjoint, mechanical change with no shared implementation risk.
 

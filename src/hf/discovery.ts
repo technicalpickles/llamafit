@@ -2,7 +2,7 @@
  * the ollama backend is a tracked fast-follow (as a second source alongside
  * its ollama.com scrape). Query shapes here were live-verified — see the
  * "API facts verified live" section of
- * docs/superpowers/specs/2026-08-07-llama-server-remote-candidates-design.md. */
+ * docs/design/2026-08-07-llama-server-remote-candidates-design.md. */
 
 export const HF_BASE_URL = 'https://huggingface.co';
 

@@ -1,10 +1,8 @@
 # llama-server Backend Adapter (Router Mode) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Implement `Backend` for llama.cpp's `llama-server` in router mode — `detect()`, `localModels()`, `generate()`, `unload()` only — closing taskwarrior `fc0885b9`.
 
-**Architecture:** Mirrors `src/backends/ollama/`: a `client.ts` with wire types + fetch helpers, an `index.ts` with pure mapping functions plus the `Backend` object, registered in `src/backends/registry.ts`. All fixtures are real captures from a live router instance (already taken, in `.parkinglot/llama-server-captures/`). Spec: `docs/superpowers/specs/2026-08-06-llama-server-backend-design.md`.
+**Architecture:** Mirrors `src/backends/ollama/`: a `client.ts` with wire types + fetch helpers, an `index.ts` with pure mapping functions plus the `Backend` object, registered in `src/backends/registry.ts`. All fixtures are real captures from a live router instance (already taken, in `.parkinglot/llama-server-captures/`). Spec: `docs/design/2026-08-06-llama-server-backend-design.md`.
 
 **Tech Stack:** TypeScript (ESM, `.js` import suffixes), vitest, no runtime deps — `fetch` is global.
 
@@ -883,7 +881,7 @@ git commit -m "docs: note llama-server's meta-only-when-loaded and loadedModels 
 File the two fast-follows and complete the main task (UUIDs stable, integer IDs are not):
 
 ```bash
-task add project:llamafit "llama-server remoteCandidates(): HF Hub model API (search + per-repo expand[]=gguf for n_params) — see docs/superpowers/specs/2026-08-06-llama-server-backend-design.md fast-follows"
+task add project:llamafit "llama-server remoteCandidates(): HF Hub model API (search + per-repo expand[]=gguf for n_params) — see docs/design/2026-08-06-llama-server-backend-design.md fast-follows"
 task add project:llamafit "llama-server pull(): POST /models then poll GET /models (or consume /models/sse) until status leaves downloading; handle failed:true — see design doc fast-follows"
 task fc0885b9 done
 ```

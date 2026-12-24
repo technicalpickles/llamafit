@@ -1,14 +1,12 @@
 # llama-server pull() with SSE Progress Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Implement `pull()` on the llama-server backend adapter: `POST /models` starts an async HF-cache download, the adapter consumes `/models/sse` until a terminal event, and download progress renders live in the CLI spinner.
 
 **Architecture:** A new optional `onProgress` callback on `Backend.pull` carries aggregated byte counts from adapter to CLI. The adapter subscribes to SSE *before* POSTing (closes the tiny-model race), parses events with a minimal hand-rolled SSE parser, and treats a dropped stream as an error. The CLI's existing `withProgress` wrapper renders progress via a new `Spinner.update()`.
 
 **Tech Stack:** TypeScript (ESM, Node), vitest, native `fetch`/`ReadableStream`. No new dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-08-06-llama-server-pull-design.md`
+**Spec:** `docs/design/2026-08-06-llama-server-pull-design.md`
 
 ## Global Constraints
 

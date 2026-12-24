@@ -5,7 +5,7 @@
 Implement `Backend` (`src/backends/types.ts`) for llama.cpp's `llama-server`,
 closing taskwarrior `fc0885b9`. This is the first of three roadmap adapters
 called out in the llamafit generalization spec
-(`docs/superpowers/specs/2026-08-05-llamafit-generalization-design.md`);
+(`docs/design/2026-08-05-llamafit-generalization-design.md`);
 `23a848dd` (generalizing `format.ts` labels) rides along once this and the
 linux-probe land.
 

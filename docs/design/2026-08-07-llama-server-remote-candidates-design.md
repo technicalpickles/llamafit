@@ -4,7 +4,7 @@
 
 Implement the `remoteCandidates()` fast-follow for the llama-server backend
 (taskwarrior `4212cb92`), deferred from the adapter spec
-(`docs/superpowers/specs/2026-08-06-llama-server-backend-design.md`,
+(`docs/design/2026-08-06-llama-server-backend-design.md`,
 fast-follows section). Discovery source: the Hugging Face Hub model API —
 the same place llama-server's own `-hf` pull mechanism draws from, so
 discovery and pull line up by construction.

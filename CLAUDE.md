@@ -17,7 +17,7 @@ Real `ollama` and a real `llama-server` (router mode) run locally on this machin
 
 ## Testing conventions
 
-- TDD: write the failing test first, watch it fail for the right reason, then implement. See `superpowers:test-driven-development`.
+- TDD: write the failing test first, watch it fail for the right reason, then implement. See `pstack:tdd`.
 - `test/helpers/fixture-backend.ts`'s `fixtureBackend()`/`fixtureProbe()` back most CLI/check/bench tests — override individual capabilities per test rather than hand-rolling a new fake backend.
 - `test/output-guardrail.test.ts` snapshots are meant to catch *unintentional* drift, not to freeze behavior — update the fixture with `npx vitest run test/output-guardrail.test.ts -u` when an output change is deliberate.
 - Injectable exec/fetch seams (see `src/probes/darwin.ts`'s `Exec` type, `src/backends/ollama/client.ts`'s `createPullModel`) are the pattern for testing code that shells out or hits a real service — default to the real implementation, accept an override for tests.

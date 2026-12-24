@@ -1,14 +1,12 @@
 # Remote Discovery Fast-Follows Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Harden the `RemoteSourceReport`/`GapCollector`/conformance surface shipped in the ollama-HF second-source work with four small, independent fixes (taskwarrior `353`-`356`).
 
 **Architecture:** `RemoteSourceReport` becomes a discriminated union with a `isFailedSource` type guard so `ok:false ⟹ error` is compiler-enforced; three call sites that filtered on `!s.ok` switch to the guard. `GapCollector`'s `kind+summary` dedup starts including `backend.id` in the summary text so the same failing source across two backends produces two gaps, not one. `test/conformance/backend.ts` gains a case asserting `remoteCandidates()` never throws and resolves `{candidates, sources}` as arrays. `docs/adapters.md` gets a one-line fixture-consumer correction.
 
 **Tech Stack:** TypeScript (ESM, `.js` import suffixes), vitest 2. No new dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-08-08-remote-discovery-fast-follows-design.md` — read it first.
+**Spec:** `docs/design/2026-08-08-remote-discovery-fast-follows-design.md` — read it first.
 
 ## Global Constraints
 

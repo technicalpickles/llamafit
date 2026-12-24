@@ -1,18 +1,16 @@
 # check Output Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Cut `llamafit check` from 80 lines of stdout to ~20 by fixing the data feeding it, then rendering ranked, capped sections instead of one undifferentiated table.
 
 **Architecture:** Seven data-quality fixes land first, each independently testable, in the backend mappers and `check.ts`. Then `CheckRow` gains a derived fit-group key and `CheckResult` gains explicit recommendations, so presentation stops inferring meaning from insertion order. Finally `src/format.ts` splits into three focused modules and the new rendering is built there. Cloud models leave rendered output entirely.
 
 **Tech Stack:** TypeScript (ESM, NodeNext resolution), vitest, commander, cheerio. Node >= 20. No new dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-08-09-check-output-redesign-design.md` (approved via crit, zero comments)
+**Spec:** `docs/design/2026-08-09-check-output-redesign-design.md` (approved via crit, zero comments)
 
 ## Global Constraints
 
-- **TDD, strictly.** Failing test first, watched failing for the right reason, then minimal implementation. Per `CLAUDE.md` and `superpowers:test-driven-development`.
+- **TDD, strictly.** Failing test first, watched failing for the right reason, then minimal implementation. Per `CLAUDE.md` and `pstack:tdd`.
 - **Two typecheck configs, both must pass.** `npm run typecheck` (tests, `tsconfig.test.json`) and `npm run build` (src, `tsconfig.json`). A green one does not imply the other.
 - **`--json` output is never capped and never reordered by presentation concerns.** Additive fields only; `cloudModels` stays even though nothing renders it.
 - **`stdout` stays pipeable.** All warnings, gap reports, and advisory text go to `stderr`.
